@@ -5,7 +5,8 @@
 #     reach Authentik (nothing on your network, no router ports).
 #   - No Redis service. The brief lists Redis, but current Authentik releases
 #     no longer use it (Postgres handles caching and tasks), and the official
-#     compose file for this version has no Redis service.
+#     compose file for this version has no Redis service. Reid confirmed
+#     dropping it (D-031).
 #   - The worker does NOT mount /var/run/docker.sock. Authentik only uses it to
 #     manage outposts (proxy/LDAP containers), which OIDC login does not need,
 #     and giving a container the Docker socket gives it control of Docker.
@@ -35,6 +36,7 @@ services:
     image: ghcr.io/goauthentik/server:2026.8.7
     restart: unless-stopped
     command: server
+    shm_size: 512mb
     environment:
       AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY:?AUTHENTIK_SECRET_KEY is not set - see .env.example}
       AUTHENTIK_POSTGRESQL__HOST: postgresql
@@ -55,6 +57,7 @@ services:
     image: ghcr.io/goauthentik/server:2026.8.7
     restart: unless-stopped
     command: worker
+    shm_size: 512mb
     environment:
       AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY:?AUTHENTIK_SECRET_KEY is not set - see .env.example}
       AUTHENTIK_POSTGRESQL__HOST: postgresql

@@ -179,7 +179,7 @@ docker compose down -v    # stop AND wipe the database volume (start again from 
 
 `down -v` deletes the Postgres volume. The local `data/`, `certs/` and `custom-templates/` folders (git-ignored) stay; delete them by hand for a completely fresh start.
 
-### Options for later (D-021)
+### Options for later
 
 - **Where Authentik runs**: here it runs locally in Docker. Later it could run on a cloud server or home server; the app would only change `OIDC_METADATA_URL`, the client ID/secret and the redirect URI (HTTPS required). Not done in this test.
 - **Which login provider**: the app speaks standard OIDC, so a hosted identity provider can replace Authentik. **Microsoft Entra** is planned for the next brief (D-025).
