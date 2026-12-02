@@ -25,6 +25,12 @@ env/
 # Secrets
 .env
 .env.*
+!.env.example
+
+# Authentik (docker compose) local folders
+data/
+certs/
+custom-templates/
 
 # Editors / OS
 .vscode/
