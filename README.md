@@ -84,7 +84,7 @@ docker compose ps
 
 The first start downloads the images and sets up the database. Wait 1 to 2 minutes until `server` and `worker` show as running/healthy. If something looks wrong, check `docker compose logs -f server worker`.
 
-This uses `docker-compose.yml`: Authentik `ghcr.io/goauthentik/server:2026.8.7`, Postgres `16.10-alpine`, ports `127.0.0.1:9000` (HTTP) and `127.0.0.1:9443` (HTTPS). The brief mentioned Redis, but this Authentik version no longer uses it, so there is no Redis service. To check the ports are local-only (PR evidence): `docker compose config` and look for `host_ip: 127.0.0.1` under `ports`.
+This uses `docker-compose.yml`: Authentik `ghcr.io/goauthentik/server:2026.8.7`, Postgres `16.10-alpine`, ports `127.0.0.1:9000` (HTTP) and `127.0.0.1:9443` (HTTPS). This Authentik version no longer uses Redis, so there is no Redis service (D-031). To check the ports are local-only (PR evidence): `docker compose config` and look for `host_ip: 127.0.0.1` under `ports`.
 
 > Options: if port 9000 is taken, change the left side of the port mapping in `docker-compose.yml` (for example `"127.0.0.1:9001:9000"`) and use that port in every URL below and in `OIDC_METADATA_URL`.
 
